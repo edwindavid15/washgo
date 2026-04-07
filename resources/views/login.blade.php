@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WashGo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#111318] antialiased">
+    <div class="flex min-h-screen w-full">
+        <div class="hidden lg:flex lg:w-[40%] relative overflow-hidden bg-primary items-center justify-center p-12">
+            <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40 mix-blend-overlay"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFvKhhtZ5_4U6E3XieQk9uIVID7Bc3vhkMROKRwK2ogocEeElkNiJPGJfBMCQUVfomFHS1vDHhOYRfbR_YTWMzEPHmAEgJWzrAQ638T2yxjOuyf9s7-Gm1ENAW2ExafYPnPaPzVmIdanNQLCdKgZ0ZXAj_-GKwDPAFAsMF4IgHWon2Q-2nxoi0Ru9ziQOT0z_WSJqD_-yk1RxT_dcn-GA-UW3-WAgQ9KPfRCotbEVfuLhVpH8XfeR3QbBhnp05zvwPAQfwbtpaMcY');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
+            <div class="relative z-20 flex flex-col gap-8 max-w-md text-white">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-white rounded-lg shadow-lg">
+                        <span class="material-symbols-outlined text-primary text-3xl">local_car_wash</span>
+                    </div>
+                    <h1 class="text-3xl font-black tracking-tight">WashGo</h1>
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-5xl font-extrabold leading-tight tracking-tight">
+                        Bienvenido<br />al Club.
+                    </h2>
+                    <p class="text-white/80 text-lg font-medium leading-relaxed">
+                        Inicie sesión para administrar sus citas, ver el historial de su vehículo y mantener su
+                        automóvil en óptimas condiciones.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-6 pt-8 border-t border-white/20">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined bg-white/10 p-2 rounded-full">history</span>
+                        <p class="font-medium text-sm">Ver tu historial de reservas</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined bg-white/10 p-2 rounded-full">directions_car</span>
+                        <p class="font-medium text-sm">Administre sus vehiculos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="flex-1 flex flex-col items-center justify-center bg-white dark:bg-background-dark p-6 md:p-12 lg:p-20">
+            <div class="w-full max-w-[440px] space-y-8">
+                <div class="space-y-2">
+                    <div class="lg:hidden flex items-center gap-2 mb-6">
+                        <span class="material-symbols-outlined text-primary text-2xl font-bold">local_car_wash</span>
+                        <span class="text-xl font-black tracking-tight text-[#111318] dark:text-white">WashGo</span>
+                    </div>
+                    <h3 class="text-3xl font-bold tracking-tight text-[#111318] dark:text-white">Log in</h3>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium">¡Bienvenido de nuevo! Introduce tus datos.
+                    </p>
+
+                    @if (session('message'))
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                            <strong class="font-bold">Error!</strong>
+                            <span class="block sm:inline">{{ session('message') }}</span>
+                        </div>
+                    @endif
+
+                </div>
+                
+
+                <form class="space-y-6" method="post" action="{{ route('check') }}">
+
+                    @csrf
+
+                    <div class="space-y-4">
+                        <label class="block">
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Email</span>
+                            <div class="mt-1 relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <span class="material-symbols-outlined text-xl">mail</span>
+                                </span>
+                                <input name="email"
+                                    class="block w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-200 placeholder:text-slate-400 text-slate-900 dark:text-white"
+                                    placeholder="name@example.com" required="" type="email" />
+                            </div>
+                        </label>
+                        <label class="block">
+                            <div class="flex justify-between items-center ml-1">
+                                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</span>
+                                <a class="text-xs font-bold text-primary hover:underline" href="#">Forgot Password?</a>
+                            </div>
+                            <div class="mt-1 relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <span class="material-symbols-outlined text-xl">lock</span>
+                                </span>
+                                <input name="password"
+                                    class="block w-full pl-10 pr-12 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-200 placeholder:text-slate-400 text-slate-900 dark:text-white"
+                                    placeholder="••••••••" required="" type="password" />
+                                <button
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-primary transition"
+                                    type="button">
+                                    <span class="material-symbols-outlined text-xl">visibility</span>
+                                </button>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input class="size-4 text-primary focus:ring-primary border-slate-300 rounded cursor-pointer"
+                            id="remember" type="checkbox" />
+                        <label class="text-sm text-slate-600 dark:text-slate-400 font-medium cursor-pointer"
+                            for="remember">
+                            Remember me for 30 days
+                        </label>
+                    </div>
+                    <button
+                        class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                        type="submit">
+                        Log In
+                        <span class="material-symbols-outlined">login</span>
+                    </button>
+                   
+                    </div>
+                </form>
+                <p class="text-center text-slate-600 dark:text-slate-400 font-medium pt-4">
+                    No tienes cuenta?
+                    <a class="text-primary font-bold hover:underline ml-1" href="{{ route('register') }}">Registrese</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
