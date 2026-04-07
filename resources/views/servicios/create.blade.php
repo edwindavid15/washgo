@@ -8,7 +8,7 @@
     </div>
 
     <div>
-        <form method="post" action="{{ route('servicios.store ') }}" >
+        <form method="post" action="{{ route('servicios.create') }}" >
             @csrf
 
             <div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
